@@ -1,0 +1,14 @@
+html[data-theme=dark] .play-actions .practice-preview-split .practice-preview-dropdown button{background:transparent;color:#daebf8}
+html[data-theme=dark] .play-actions .practice-preview-split .practice-preview-dropdown button:hover{background:#233c52}
+html[data-theme=dark] .play-actions .practice-preview-split .practice-preview-dropdown button[aria-selected=true]{background:#304d65;color:#a6ddff}
+html[data-theme=dark] .play-actions .practice-preview-split .practice-preview-dropdown button:focus-visible{outline:2px solid #8ecef4;outline-offset:-2px}
+@media(max-width:640px){
+  .play-actions{flex-wrap:wrap;gap:10px}
+  .play-actions .practice-preview-split{flex:1 1 100%;display:flex;min-width:0}
+  .play-actions .practice-preview-split>button:first-child{flex:1;min-width:0}
+  .play-actions .practice-preview-split>button:last-child{min-width:48px}
+  .play-actions button,.game-tools .icon{min-height:44px}
+  .game-stage:fullscreen{width:100%;height:100dvh;border-radius:0}
+  .game-stage:fullscreen iframe{width:100%;height:100%}
+  .game-tools{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}
+}

@@ -1,0 +1,8 @@
+[
+ {"capability":"static site + Unity game","source":"site/","outcome":"migrate","status":"verified","next_action":"none; large game files served from Lovable asset CDN"},
+ {"capability":"game API (/api/*)","source":"server.mjs + netlify function","outcome":"migrate","status":"verified","next_action":"none"},
+ {"capability":"data storage","source":"Netlify Blobs","outcome":"migrate to Lovable Cloud rs_store","status":"verified","next_action":"none"},
+ {"capability":"accounts (nickname+password)","source":"custom scrypt accounts","outcome":"kept as-is per user choice, stored in Cloud","status":"verified","next_action":"none"},
+ {"capability":"existing records","source":"Netlify Blobs","outcome":"skipped","status":"accepted","next_action":"user chose to start fresh"},
+ {"capability":"live socket /ws","source":"local node server only","outcome":"not available (was also absent on Netlify); client falls back to polling","status":"accepted","next_action":"none"}
+]

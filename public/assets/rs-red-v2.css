@@ -1,0 +1,605 @@
+/* ============================================================
+   Ranked Surfers — v2 : plus sombre, header et footer refaits
+   (les auras et l'Inventory gardent leur style clair)
+   ============================================================ */
+html,
+body {
+  background: #0a0305 !important;
+}
+body::before {
+  opacity: 0.85 !important;
+  background:
+    radial-gradient(760px 440px at 50% -12%, rgba(225, 29, 46, 0.3), transparent 62%),
+    radial-gradient(620px 380px at 104% 108%, rgba(255, 96, 20, 0.12), transparent 66%),
+    linear-gradient(180deg, #14060a 0%, #0a0305 60%, #070205 100%) !important;
+}
+main {
+  padding-top: 8px;
+}
+
+/* ---------- surfaces plus sombres ---------- */
+.page-surface {
+  background: linear-gradient(180deg, rgba(24, 9, 14, 0.97), rgba(11, 4, 7, 0.98)) !important;
+  border-color: rgba(255, 59, 78, 0.18) !important;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.7), inset 0 1px rgba(255, 255, 255, 0.03) !important;
+}
+.rs-tile {
+  background: linear-gradient(180deg, #1d0b11, #110609) !important;
+  border-color: rgba(255, 59, 78, 0.2) !important;
+}
+.rs-tile::after {
+  background: radial-gradient(120% 70% at 50% -20%, rgba(255, 59, 78, 0.12), transparent 60%);
+}
+.surface-heading h1,
+.page-surface h1,
+.page-surface h2 {
+  color: #f6e9ec !important;
+}
+
+/* boutons secondaires : ton moyen, plus de rose très clair */
+.button.yellow,
+.button.light {
+  background: linear-gradient(180deg, #c81324, #84090f 72%, #6b060c) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 120, 132, 0.5) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 1px rgba(255, 255, 255, 0.22) !important;
+}
+.button.yellow:hover,
+.button.light:hover {
+  background: linear-gradient(180deg, #e0182c, #9b0c14) !important;
+  color: #fff !important;
+}
+.button.light svg,
+.button.yellow svg {
+  color: #ffd7dc;
+}
+.button {
+  box-shadow: 0 12px 26px rgba(140, 4, 16, 0.45), inset 0 1px rgba(255, 255, 255, 0.28) !important;
+}
+
+/* ---------- NOUVELLE INTERFACE DU HAUT ---------- */
+header.topbar {
+  position: sticky !important;
+  top: 0;
+  /* toujours au-dessus du jeu et des cartes quand on fait défiler la page */
+  z-index: 60 !important;
+  display: flex !important;
+  align-items: center;
+  gap: 14px !important;
+  padding: 9px 16px !important;
+  background: linear-gradient(180deg, rgba(30, 7, 12, 0.97), rgba(12, 4, 7, 0.96)) !important;
+  border-bottom: 1px solid rgba(255, 59, 78, 0.3) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8) !important;
+  overflow: visible;
+}
+header.topbar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ff3b4e, #ff8a3d 48%, #ff3b4e);
+  box-shadow: 0 0 18px rgba(255, 59, 78, 0.7);
+}
+header.topbar > button:first-child {
+  background: linear-gradient(180deg, #ff4154, #a30c19) !important;
+  color: #fff !important;
+  border-radius: 13px !important;
+  padding: 9px 16px !important;
+  box-shadow: 0 12px 26px rgba(225, 29, 46, 0.45), inset 0 1px rgba(255, 255, 255, 0.4) !important;
+  transform: skewX(-6deg);
+}
+header.topbar > button:first-child > * {
+  transform: skewX(6deg);
+}
+header.topbar > button:first-child strong,
+header.topbar > button:first-child span {
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+header.topbar {
+  border-radius: 0 0 18px 18px !important;
+}
+header nav {
+  background-image: none !important;
+  display: flex !important;
+  align-items: center;
+  gap: 2px !important;
+  padding: 4px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 59, 78, 0.08) !important;
+  border: 1px solid rgba(255, 59, 78, 0.22) !important;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+header nav button {
+  padding: 7px 12px !important;
+  font-size: 13px !important;
+  border-radius: 999px !important;
+  color: rgba(255, 230, 234, 0.78) !important;
+}
+/* le texte des onglets est dans des spans internes : sans ca il reste bleu nuit */
+header nav button span,
+header nav button svg {
+  color: rgba(255, 230, 234, 0.78) !important;
+}
+header nav button:hover span,
+header nav button:hover svg,
+header nav button.selected span,
+header nav button.selected svg {
+  color: #fff !important;
+}
+header nav button:hover {
+  background: rgba(255, 59, 78, 0.16) !important;
+  color: #fff !important;
+}
+header nav button.selected {
+  color: #fff !important;
+}
+header nav button.selected svg {
+  color: #ffe0e4;
+}
+.rs-pill {
+  background: linear-gradient(180deg, #ff3b4e, #a80a17) !important;
+  box-shadow: 0 8px 22px rgba(225, 29, 46, 0.55), inset 0 1px rgba(255, 255, 255, 0.35) !important;
+}
+header.topbar > button:not(:first-child) {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px !important;
+  background: rgba(255, 59, 78, 0.1) !important;
+  border: 1px solid rgba(255, 59, 78, 0.26) !important;
+  color: #ffe0e4 !important;
+}
+header.topbar > button:not(:first-child):hover {
+  background: rgba(255, 59, 78, 0.22) !important;
+  border-color: #ff5a6b !important;
+}
+
+/* ---------- NOUVELLE INTERFACE DU BAS ---------- */
+footer:not(.gx-foot),
+.contentinfo {
+  margin-top: 44px !important;
+  padding: 26px 20px 30px !important;
+  background: linear-gradient(180deg, rgba(26, 8, 13, 0.97), rgba(6, 2, 3, 0.99)) !important;
+  border-top: 2px solid rgba(225, 29, 46, 0.45) !important;
+  color: rgba(255, 232, 236, 0.72) !important;
+  position: relative;
+  z-index: 1;
+}
+footer:not(.gx-foot)::before,
+.contentinfo::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 120, 132, 0.8), transparent);
+}
+footer:not(.gx-foot) > *,
+.contentinfo > * {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+footer:not(.gx-foot) a,
+.contentinfo a {
+  color: #ff8a97 !important;
+  text-decoration: none;
+}
+footer:not(.gx-foot) a:hover,
+.contentinfo a:hover {
+  color: #ffd0d6 !important;
+}
+footer:not(.gx-foot) nav,
+.contentinfo nav {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 8px !important;
+  justify-content: center;
+}
+footer:not(.gx-foot) nav a,
+.contentinfo nav a {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 59, 78, 0.26);
+  background: rgba(255, 59, 78, 0.07);
+  font-weight: 700;
+}
+footer:not(.gx-foot) nav a:hover,
+.contentinfo nav a:hover {
+  background: rgba(255, 59, 78, 0.18);
+  border-color: #ff5a6b;
+}
+footer:not(.gx-foot) strong,
+.contentinfo strong {
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 760px) {
+  header.topbar {
+    gap: 8px !important;
+    padding: 8px 10px !important;
+  }
+  header nav button {
+    padding: 6px 9px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* ---------- boutons ronds, sans aucun blanc ---------- */
+.play-actions {
+  background: rgba(16, 5, 8, 0.55) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 92, 108, 0.2) !important;
+  border-radius: 28px !important;
+  box-shadow: none !important;
+  padding: 10px !important;
+}
+.play-actions .button,
+.play-actions .button.light,
+.play-actions .button.yellow {
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #c81324, #7d070f) !important;
+  background-image: linear-gradient(180deg, #c81324, #7d070f) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 92, 108, 0.38) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+.play-actions .button:hover,
+.play-actions .button:focus,
+.play-actions .button:focus-visible,
+.play-actions .button:active {
+  background-image: linear-gradient(180deg, #de1a2c, #910a12) !important;
+  border-color: rgba(255, 120, 132, 0.55) !important;
+  box-shadow: none !important;
+  outline: none !important;
+  transform: none !important;
+}
+.play-actions .button svg,
+.play-actions .button:hover svg {
+  color: #fff !important;
+}
+.play-actions .rs-split-play {
+  border-radius: 999px !important;
+  overflow: hidden;
+}
+.play-actions .rs-split-play .button {
+  border-radius: 0 !important;
+}
+.play-actions .rs-split-play .button:first-child {
+  border-radius: 999px 0 0 999px !important;
+}
+.play-actions .rs-split-play .button:last-child {
+  border-radius: 0 999px 999px 0 !important;
+}
+.button {
+  box-shadow: none !important;
+}
+
+/* ---------- leaderboard : plus de blanc, texte clair ---------- */
+.leaderboard-page { color: #f7e9ec !important; }
+.leaderboard-page .surface-heading,
+.leaderboard-page .leaderboard-search,
+.leaderboard-page .table-wrap,
+.leaderboard-page .standings-status {
+  background: rgba(26, 8, 13, 0.86) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 92, 108, 0.22) !important;
+  color: #f7e9ec !important;
+  box-shadow: none !important;
+}
+.leaderboard-page .surface-heading h1,
+.leaderboard-page .surface-heading h2 { color: #fff !important; }
+.leaderboard-page .surface-heading p,
+.leaderboard-page .standings-status,
+.leaderboard-page .leaderboard-search label { color: rgba(255, 224, 229, 0.72) !important; }
+.leaderboard-page table,
+.leaderboard-page thead,
+.leaderboard-page tbody,
+.leaderboard-page tr { background: transparent !important; color: #f3e2e6 !important; }
+.leaderboard-page th {
+  color: rgba(255, 190, 200, 0.85) !important;
+  border-color: rgba(255, 92, 108, 0.18) !important;
+}
+.leaderboard-page td {
+  border-color: rgba(255, 92, 108, 0.12) !important;
+  color: #f3e2e6 !important;
+}
+.leaderboard-page tbody tr:nth-child(odd) { background: rgba(255, 255, 255, 0.025) !important; }
+.leaderboard-page tbody tr:hover { background: rgba(225, 29, 46, 0.14) !important; }
+.leaderboard-page .your-leaderboard-row,
+.leaderboard-page .your-leaderboard-row td { background: rgba(225, 29, 46, 0.22) !important; }
+.leaderboard-page .you-label { background: #e11d2e !important; color: #fff !important; }
+.leaderboard-page input,
+.leaderboard-page select {
+  background: rgba(10, 3, 5, 0.72) !important;
+  color: #f7e9ec !important;
+  border: 1px solid rgba(255, 92, 108, 0.3) !important;
+}
+.leaderboard-page .button.light {
+  background: linear-gradient(180deg, #c81324, #7d070f) !important;
+  color: #fff !important;
+  border-color: rgba(255, 120, 132, 0.4) !important;
+}
+.leaderboard-page .player-name,
+.leaderboard-page strong,
+.leaderboard-page b { color: #fff !important; }
+
+/* ---------- plus de carre blanc derriere les objets ---------- */
+.rs-tile-art,
+.rs-look-art,
+.rs-mt-tile .rs-tile-art {
+  background: rgba(255, 255, 255, 0.035) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(255, 92, 108, 0.14) !important;
+}
+.rs-tile-art img,
+.rs-look-art img,
+.rs-tile-art canvas,
+.rs-look-art canvas {
+  background: transparent !important;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+}
+
+/* la tuile evenementielle Pumpkin n'a rien a faire dans une boutique a une seule cape */
+.rs-tile-pumpkin { display: none !important; }
+
+/* ---------- page Ranks : plus de panneau blanc ---------- */
+.page-heading {
+  background: rgba(26, 8, 13, 0.86) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 92, 108, 0.22) !important;
+  color: #f7e9ec !important;
+  box-shadow: none !important;
+}
+.page-heading h1, .page-heading h2 { color: #fff !important; }
+.page-heading p, .page-heading .tiny, .page-heading small { color: rgba(255, 224, 229, 0.72) !important; }
+
+/* ---------- cartes de rang : fini le blanc ---------- */
+.rank-grid {
+  background: transparent !important;
+  background-image: none !important;
+}
+.rank-grid article,
+.rank-grid .grand-champion-card {
+  background: rgba(26, 8, 13, 0.86) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 92, 108, 0.22) !important;
+  color: #f7e9ec !important;
+  box-shadow: none !important;
+}
+.rank-grid article h2,
+.rank-grid article h3,
+.rank-grid article b,
+.rank-grid article strong {
+  color: #fff !important;
+}
+.rank-grid article p,
+.rank-grid article span,
+.rank-grid article small,
+.rank-grid article li {
+  color: rgba(255, 224, 229, 0.76) !important;
+}
+.rank-progress-track {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Grand Pro : seul sur sa ligne, centre au milieu de la grille */
+.rank-grid > article:nth-last-child(2) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 5px);
+}
+
+/* ---------- plus aucun panneau blanc : modale boutique, profil, amis ---------- */
+.surface-heading {
+  background: rgba(26, 8, 13, 0.86) !important;
+  background-image: none !important;
+  border-color: rgba(255, 92, 108, 0.22) !important;
+  color: #f7e9ec !important;
+}
+.surface-heading h1, .surface-heading h2, .surface-heading h3 { color: #fff !important; }
+.surface-heading p, .surface-heading small, .surface-heading span { color: rgba(255, 224, 229, 0.72) !important; }
+
+.page-surface { border-color: rgba(255, 92, 108, 0.2) !important; }
+.page-surface th { background: rgba(255, 255, 255, 0.05) !important; color: rgba(255, 190, 200, 0.85) !important; }
+.social-notification { background: rgba(26, 8, 13, 0.86) !important; border-color: rgba(255, 92, 108, 0.2) !important; color: #f7e9ec !important; }
+
+.profile-peak, .profile-season, .profile-stats > *, .profile-items, .profile-body > section,
+.profile-page .items-grid, .profile-page .item-grid, .profile-page .profile-hero {
+  background: rgba(26, 8, 13, 0.86) !important;
+  background-image: none !important;
+  border-color: rgba(255, 92, 108, 0.22) !important;
+  color: #f7e9ec !important;
+}
+.profile-page b, .profile-page strong, .profile-page h1, .profile-page h2, .profile-page h3 { color: #fff !important; }
+.profile-page p, .profile-page span, .profile-page small, .profile-page li { color: rgba(255, 224, 229, 0.75) !important; }
+
+main input, main select, main textarea {
+  background: rgba(10, 3, 5, 0.72) !important;
+  color: #f7e9ec !important;
+  border-color: rgba(255, 92, 108, 0.3) !important;
+}
+main input::placeholder { color: rgba(255, 224, 229, 0.45) !important; }
+
+/* modale d'objet du shop */
+.rs-modal {
+  background: linear-gradient(180deg, #17070c, #0d0407) !important;
+  border-color: rgba(255, 92, 108, 0.25) !important;
+  color: #f7e9ec !important;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65) !important;
+}
+.rs-modal-art {
+  background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0) 70%) !important;
+}
+.rs-modal-side, .rs-modal-body { background: transparent !important; color: #f7e9ec !important; }
+.rs-modal h1, .rs-modal h2, .rs-modal h3, .rs-modal .rs-modal-name, .rs-modal b, .rs-modal strong { color: #fff !important; }
+.rs-modal p, .rs-modal small, .rs-modal .rs-modal-desc { color: rgba(255, 224, 229, 0.75) !important; }
+.rs-modal-close { background: rgba(255, 255, 255, 0.08) !important; color: #fff !important; border-color: rgba(255, 92, 108, 0.25) !important; }
+.rs-modal .button, .rs-modal .rs-buy, .rs-modal [class*="buy"] {
+  background: linear-gradient(180deg, #c81324, #7d070f) !important;
+  background-image: linear-gradient(180deg, #c81324, #7d070f) !important;
+  color: #fff !important;
+  border-color: rgba(255, 120, 132, 0.4) !important;
+}
+
+/* champ de l'onglet Code : plus de fond blanc (peu importe ou le panneau est monte) */
+#rs-code-input,
+#rs-code-page .rs-code-box input,
+.rs-code-box input {
+  background: rgba(10, 3, 5, 0.72) !important;
+  background-image: none !important;
+  color: #f7e9ec !important;
+  border: 1px solid rgba(255, 92, 108, 0.35) !important;
+  box-shadow: none !important;
+  caret-color: #ff5c6c;
+}
+#rs-code-input::placeholder { color: rgba(255, 224, 229, 0.5) !important; }
+
+/* barre du lobby : sombre, plus de dorure meme en #1 */
+.lobby-bar,
+.lobby-bar.rs-crowned,
+html[data-theme] body .lobby-bar.rs-crowned {
+  background: linear-gradient(180deg, rgba(255, 92, 108, 0.10), rgba(10, 3, 5, 0.92) 60%), rgba(20, 6, 10, 0.94) !important;
+  border-color: rgba(255, 92, 108, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 30px rgba(0, 0, 0, 0.45) !important;
+  color: #f7e9ec !important;
+}
+html[data-theme] body .lobby-bar.rs-crowned::before { display: none !important; }
+html[data-theme] body .lobby-bar.rs-crowned :is(.player-rank b, .mode-label b, .big, .lead) { color: #ffffff !important; }
+html[data-theme] body .lobby-bar.rs-crowned :is(.player-rank span, .mode-label span, .rank-progress-detail) { color: rgba(255, 224, 229, 0.72) !important; }
+
+/* Pro -> Grand Pro : remplissage bleu clair */
+.rank-progress--qualification .rank-progress-track > span,
+.rank-progress--qualification .rank-progress-track > i {
+  background: linear-gradient(90deg, #9fe0ff, #2b8cff) !important;
+  background-image: linear-gradient(90deg, #9fe0ff, #2b8cff) !important;
+}
+.rank-progress-track { background: rgba(255, 255, 255, 0.10) !important; }
+
+.notifications .empty, .notification-list .empty {
+  background: rgba(26, 8, 13, 0.86) !important;
+  background-image: none !important;
+  border-color: rgba(255, 92, 108, 0.22) !important;
+  color: #f7e9ec !important;
+}
+.notifications .empty b, .notifications .empty strong, .notifications .empty h2, .notifications .empty h3 { color: #fff !important; }
+.notifications .empty p, .notifications .empty span { color: rgba(255, 224, 229, 0.7) !important; }
+.notifications .empty svg { color: rgba(255, 224, 229, 0.55) !important; }
+
+/* panneaux vides (notifications, listes) : plus aucun blanc */
+main .empty, .page-surface .empty, html[data-theme] body main .empty {
+  background: rgba(26, 8, 13, 0.86) !important;
+  background-image: none !important;
+  border-color: rgba(255, 92, 108, 0.22) !important;
+  color: #f7e9ec !important;
+}
+main .empty :is(b, strong, h2, h3) { color: #fff !important; }
+main .empty :is(p, span, small, .quiet) { color: rgba(255, 224, 229, 0.7) !important; }
+main .empty svg { color: rgba(255, 224, 229, 0.55) !important; }
+
+/* reglages : titre lisible + toutes les touches sombres */
+.settings-panel :is(h1, h2, h3, .settings-title) { color: #ffffff !important; }
+.settings-panel :is(p, span, label, small) { color: rgba(255, 224, 229, 0.75) !important; }
+html[data-theme] body .settings-panel button:not(.button.primary):not([class*="done"]):not(.settings-tabs button) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f7e9ec !important;
+  border: 1px solid rgba(255, 92, 108, 0.22) !important;
+  box-shadow: none !important;
+}
+
+/* --- menu Training : ouvert vers le haut + panneau sombre --- */
+html[data-theme] body .play-actions,
+html[data-theme] body .practice-preview-split { overflow: visible !important; }
+html[data-theme] body .practice-preview-split .practice-preview-dropdown {
+  top: auto !important;
+  bottom: calc(100% + 8px) !important;
+  background: rgba(20, 6, 10, 0.97) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 92, 108, 0.32) !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6) !important;
+}
+html[data-theme] body .practice-preview-split .practice-preview-dropdown button {
+  background: transparent !important;
+  color: #f7e9ec !important;
+}
+html[data-theme] body .practice-preview-split .practice-preview-dropdown button:hover {
+  background: rgba(255, 92, 108, 0.18) !important;
+}
+html[data-theme] body .practice-preview-split .practice-preview-dropdown button[aria-selected="true"] {
+  background: rgba(255, 92, 108, 0.30) !important;
+  color: #ffffff !important;
+}
+
+/* --- joueurs en ligne : plus de pastille blanche --- */
+html[data-theme] body .public-player-count {
+  background: rgba(20, 6, 10, 0.92) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 92, 108, 0.28) !important;
+  color: #f7e9ec !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4) !important;
+}
+html[data-theme] body .public-player-count :is(strong, span) { color: inherit !important; }
+html[data-theme] body .public-player-count .online-dot {
+  background: #35d07f !important;
+  box-shadow: 0 0 0 3px rgba(53, 208, 127, 0.16) !important;
+}
+
+/* --- barre Grand Pro / sommet : plus de degrade clair --- */
+html[data-theme] body .lobby-bar.lobby-rank-bar:has(.rank-progress--summit),
+html[data-theme] body .lobby-bar.lobby-rank-bar:not(.rs-crowned):has(.rank-progress--summit[data-rs-place]) {
+  background: linear-gradient(180deg, rgba(255, 92, 108, 0.16), rgba(10, 3, 5, 0.94) 62%), rgba(20, 6, 10, 0.96) !important;
+  border-color: rgba(255, 92, 108, 0.35) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 30px rgba(0, 0, 0, 0.45) !important;
+}
+html[data-theme] body .lobby-bar .rs-place .big { color: #ff8a99 !important; }
+html[data-theme] body .lobby-bar .rs-place .lead { color: rgba(255, 224, 229, 0.72) !important; }
+
+/* ===================== corrections d'affichage (déc. 2026) ===================== */
+/* en-têtes de sections restés en thème clair (Moderator desk…) */
+html body .section-heading {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(255, 59, 78, 0.22) !important;
+  color: #f6e9ec !important;
+}
+html body .section-heading h2,
+html body .section-heading h3 { color: #f6e9ec !important; }
+.section-heading .text-button { color: #ff8a96 !important; }
+/* titre des fenêtres (Game settings…) écrit en foncé sur fond foncé */
+html body dialog h2,
+html body dialog .modal-head h2,
+html body dialog .dialog-title { color: #f6e9ec !important; }
+dialog button[aria-label="Close"],
+dialog .close { color: #f6e9ec !important; opacity: 0.85; }
+/* onglets des réglages / moderator desk : l'onglet actif en rouge comme le menu */
+html body .settings-tabs button[aria-selected="true"] {
+  background: linear-gradient(180deg, #e3263a, #a3101f) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 14px rgba(227, 38, 58, 0.35) !important;
+}
+html body .settings-tabs button[aria-selected="false"] { color: rgba(246, 233, 236, 0.75) !important; }
+/* bouton bleu clair illisible (« Restore defaults ») */
+html body .button.secondary:not(.yellow):not(.lime):not(.light):not(.compact) {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: #fff !important;
+}
+/* touches des réglages : plus discrètes sur le thème sombre */
+html body .key-button {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #f6e9ec !important;
+}
+/* textes foncés sur fond foncé */
+html body .rs-tour-next b,
+html body .friend-search label { color: #f6e9ec !important; }
+/* liste des rangs : bordure blanche du thème clair */
+html body .rank-grid { border-color: rgba(255, 59, 78, 0.18) !important; }
+/* bandeau « Season ends… » : caché quand la page défile (il passait sur le contenu) */
+html.rs-scrolled header.topbar > span { opacity: 0 !important; pointer-events: none; transition: opacity 0.2s; }
+/* classement : en-tête qui passe à la ligne sur téléphone, colonne V/D lisible */
+html body .leaderboard-page .surface-heading { flex-wrap: wrap !important; gap: 10px !important; }
+html body .leaderboard-page th,
+html body .leaderboard-page td { white-space: nowrap; }

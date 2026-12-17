@@ -1,0 +1,35 @@
+:root {
+  --practice-surface: #10151e;
+  --practice-ink: #f5f8fc;
+  --practice-edge: #465366;
+  --practice-action: #ffcf33;
+  --practice-action-ink: #29220b;
+  --practice-shadow: 0 3px 12px #0008;
+}
+.practice-controls {
+  position: fixed;
+  top: calc(58px + env(safe-area-inset-top));
+  left: 50%; transform: translateX(-50%);
+  z-index: 12; display: flex; gap: 8px; align-items: center;
+  max-width: calc(100% - 24px); white-space: nowrap;
+  font: 700 15px system-ui, sans-serif; letter-spacing: 0;
+}
+.practice-controls[hidden] { display: none; }
+.practice-clock {
+  color: var(--practice-ink); background: var(--practice-surface);
+  border: 1px solid var(--practice-edge); border-radius: 8px;
+  min-width: 94px; height: 44px; display: grid; place-items: center;
+  font-variant-numeric: tabular-nums; box-shadow: var(--practice-shadow);
+}
+.practice-restart {
+  min-height: 44px; padding: 0 14px; border: 0; border-radius: 8px;
+  background: var(--practice-action); color: var(--practice-action-ink);
+  font: inherit; touch-action: manipulation; cursor: pointer;
+  box-shadow: var(--practice-shadow);
+}
+.practice-restart:focus-visible { outline: 3px solid var(--practice-ink); outline-offset: 2px; }
+@media (pointer: coarse) {
+  #game { touch-action: none; }
+}
+/* chrono + bouton « Lancer la run » retirés de l'écran de jeu (ils gênaient) */
+.practice-controls{display:none!important}
